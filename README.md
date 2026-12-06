@@ -10,7 +10,7 @@
 ## Scrum Product Backlog — Battleship Online (`papergames.io/en/battleship`)
 
 1. **US01 — Definição de Nickname e Perfil:** Como jogador, quero definir ou alterar o meu nickname antes de iniciar uma partida, para que o meu adversário me identifique durante o jogo.
-2. **US02 — Seleção de Idioma da Interface:** Como utilizador, quero alternar o idioma da plataforma (ex.: Inglês / Português), para navegar nas menus e instruções na minha língua preferida.
+2. **US02 — Seleção de Idioma da Interface:** Como utilizador, quero alternar o idioma da plataforma (ex.: Inglês / Português), para navegar nos menus e instruções na minha língua preferida.
 3. **US03 — Criação de Sala Privada (Play with a Friend):** Como jogador, quero criar uma sala privada e obter um link de convite partilhável, para jogar Batalha Naval diretamente contra um colega.
 4. **US04 — Partida Contra Inteligência Artificial (Play vs Robot):** Como jogador, quero iniciar uma partida rápida contra um bot/robot com nível selecionável, para praticar sem depender de outro jogador online.
 5. **US05 — Matchmaking Aleatório (Play Online):** Como jogador, quero procurar um adversário aleatório online, para disputar partidas competitivas em tempo real.
