@@ -1,0 +1,56 @@
+{
+  "id": "lei-110582-suite",
+  "version": "2.0",
+  "name": "TestSuite_LEI-110582",
+  "url": "https://papergames.io/en/battleship",
+  "tests": [
+    {
+      "id": "us01-test",
+      "name": "UserStory Test1",
+      "commands": [
+        { "command": "open", "target": "https://papergames.io/en/battleship", "value": "", "description": "Abrir pagina principal de Batalha Naval" },
+        { "command": "click", "target": "xpath=//button[contains(.,'Play vs robot')]", "value": "", "description": "Selecionar modo contra computador para definir nickname" },
+        { "command": "type", "target": "css=input[type='text']", "value": "PlayerLEI110582", "description": "Introduzir nickname do jogador" }
+      ]
+    },
+    {
+      "id": "us02-test",
+      "name": "UserStory Test2",
+      "commands": [
+        { "command": "open", "target": "https://papergames.io/en/battleship", "value": "", "description": "Abrir pagina inicial" },
+        { "command": "click", "target": "css=button[mattooltip='Settings']", "value": "", "description": "Abrir menu de definicoes" },
+        { "command": "assertElementPresent", "target": "css=mat-dialog-container, .cdk-overlay-pane", "value": "", "description": "Verificar abertura do painel de idioma e preferencias" }
+      ]
+    },
+    {
+      "id": "us03-test",
+      "name": "UserStory Test3",
+      "commands": [
+        { "command": "open", "target": "https://papergames.io/en/battleship", "value": "", "description": "Aceder ao lobby de Battleship" },
+        { "command": "click", "target": "xpath=//button[contains(.,'Play with a friend')]", "value": "", "description": "Clicar na opcao de criar sala privada com amigo" },
+        { "command": "assertElementPresent", "target": "css=input, button", "value": "", "description": "Validar apresentacao do modal de convite" }
+      ]
+    },
+    {
+      "id": "us04-test",
+      "name": "UserStory Test4",
+      "commands": [
+        { "command": "open", "target": "https://papergames.io/en/battleship", "value": "", "description": "Abrir pagina de Batalha Naval" },
+        { "command": "click", "target": "xpath=//button[contains(.,'Play vs robot')]", "value": "", "description": "Iniciar fluxo de partida contra robot" },
+        { "command": "assertElementPresent", "target": "css=app-game-landing, input", "value": "", "description": "Confirmar carregamento da configuracao contra IA" }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "suite-lei-110582",
+      "name": "Default Suite",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": ["us01-test", "us02-test", "us03-test", "us04-test"]
+    }
+  ],
+  "urls": ["https://papergames.io/en/battleship"],
+  "plugins": []
+}
