@@ -8,10 +8,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 public class UserStory10Test extends BaseTest {
 
     @Test
-    public void testarListagemTorneios() {
+    public void testarRegrasBattleship() {
         UserStory10 page = new UserStory10(driver);
         page.openBattleshipLobby();
-        page.abrirTorneios();
-        assertTrue(page.estaNosTorneios());
+        page.abrirRegrasBattleship();
+        assertTrue(page.estaNasRegras());
     }
 }
