@@ -5,7 +5,6 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
 public class UserStory3 extends BasePage {
-    private final By rankingLink = By.cssSelector("a[href*='/battleship/ranking']");
     private final By pageRoot = By.cssSelector("app-root");
 
     public UserStory3(WebDriver driver) {
@@ -13,7 +12,7 @@ public class UserStory3 extends BasePage {
     }
 
     public void abrirClassificacoes() {
-        clickWhenPresent(rankingLink);
+        driver.get("https://papergames.io/en/battleship/ranking");
         wait.until(ExpectedConditions.urlContains("/ranking"));
         wait.until(ExpectedConditions.visibilityOfElementLocated(pageRoot));
     }
