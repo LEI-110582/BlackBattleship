@@ -1,0 +1,56 @@
+{
+  "id": "ige-110582-suite",
+  "version": "2.0",
+  "name": "TestSuite_IGE-110582",
+  "url": "https://papergames.io/en/battleship",
+  "tests": [
+    {
+      "id": "us05-test",
+      "name": "UserStory Test5",
+      "commands": [
+        { "command": "open", "target": "https://papergames.io/en/battleship", "value": "", "description": "Abrir pagina de Batalha Naval" },
+        { "command": "click", "target": "xpath=//button[contains(.,'Play online')]", "value": "", "description": "Iniciar matchmaking online rapido" },
+        { "command": "assertElementPresent", "target": "css=app-game-landing, .cdk-overlay-pane", "value": "", "description": "Confirmar resposta da procura de adversario" }
+      ]
+    },
+    {
+      "id": "us06-test",
+      "name": "UserStory Test6",
+      "commands": [
+        { "command": "open", "target": "https://papergames.io/en/battleship", "value": "", "description": "Aceder ao lobby do Battleship" },
+        { "command": "click", "target": "css=a[href*='create-tournament']", "value": "", "description": "Abrir pagina de criacao de torneio de Battleship" },
+        { "command": "assertElementPresent", "target": "css=h1, form, app-root", "value": "", "description": "Validar carregamento da vista de torneios" }
+      ]
+    },
+    {
+      "id": "us07-test",
+      "name": "UserStory Test7",
+      "commands": [
+        { "command": "open", "target": "https://papergames.io/en/battleship", "value": "", "description": "Abrir pagina inicial" },
+        { "command": "click", "target": "css=a[href*='game-guides']", "value": "", "description": "Consultar guia de regras dos jogos" },
+        { "command": "assertElementPresent", "target": "css=body", "value": "", "description": "Confirmar acesso a documentacao" }
+      ]
+    },
+    {
+      "id": "us08-test",
+      "name": "UserStory Test8",
+      "commands": [
+        { "command": "open", "target": "https://papergames.io/en/battleship", "value": "", "description": "Abrir pagina principal" },
+        { "command": "click", "target": "css=a[href='/en/chess']", "value": "", "description": "Navegar pelo menu lateral para outro jogo" },
+        { "command": "click", "target": "css=a[href='/en/battleship']", "value": "", "description": "Regressar ao Battleship pelo menu" }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "suite-ige-110582",
+      "name": "Default Suite",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": ["us05-test", "us06-test", "us07-test", "us08-test"]
+    }
+  ],
+  "urls": ["https://papergames.io/en/battleship"],
+  "plugins": []
+}
