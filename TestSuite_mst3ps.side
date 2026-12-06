@@ -18,7 +18,7 @@
       "name": "UserStory Test10",
       "commands": [
         { "command": "open", "target": "https://papergames.io/en/battleship", "value": "", "description": "Abrir lobby do jogo" },
-        { "command": "click", "target": "css=a[href='/en/t/my-tournaments']", "value": "", "description": "Consultar seccao de torneios inscritos" },
+        { "command": "click", "target": "css=a[href='/en/tournaments']", "value": "", "description": "Consultar seccao de torneios inscritos" },
         { "command": "assertElementPresent", "target": "css=app-root", "value": "", "description": "Confirmar abertura da pagina de torneios" }
       ]
     },
