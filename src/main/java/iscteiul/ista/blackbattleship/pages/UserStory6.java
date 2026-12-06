@@ -1,24 +1,21 @@
 package iscteiul.ista.blackbattleship.pages;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.ui.ExpectedConditions;
+import io.qameta.allure.Step;
+import java.time.Duration;
+import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Selenide.*;
+import static com.codeborne.selenide.WebDriverConditions.urlContaining;
+import static com.codeborne.selenide.WebDriverRunner.url;
 
 public class UserStory6 extends BasePage {
-    private final By createTournamentLink = By.cssSelector("a[href*='create-tournament']");
-    private final By pageRoot = By.cssSelector("app-root");
-
-    public UserStory6(WebDriver driver) {
-        super(driver);
-    }
-
+    @Step("Aceder à página de criação de torneios")
     public void acederCriarTorneio() {
-        clickWhenPresent(createTournamentLink);
-        wait.until(ExpectedConditions.urlContains("create-tournament"));
-        wait.until(ExpectedConditions.visibilityOfElementLocated(pageRoot));
+        jsClick($("a[href*='create-tournament']"));
+        webdriver().shouldHave(urlContaining("create-tournament"), Duration.ofSeconds(10));
+        $("app-root").shouldBe(visible);
     }
 
     public boolean paginaTorneioAberta() {
-        return driver.getCurrentUrl().contains("create-tournament");
+        return url().contains("create-tournament");
     }
 }

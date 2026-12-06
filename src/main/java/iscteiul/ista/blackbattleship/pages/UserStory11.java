@@ -1,24 +1,21 @@
 package iscteiul.ista.blackbattleship.pages;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.ui.ExpectedConditions;
+import io.qameta.allure.Step;
+import java.time.Duration;
+import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Selenide.*;
+import static com.codeborne.selenide.WebDriverConditions.urlContaining;
+import static com.codeborne.selenide.WebDriverRunner.url;
 
 public class UserStory11 extends BasePage {
-    private final By rankaLink = By.cssSelector("a[href='/en/blog/ranka']");
-    private final By articleContent = By.cssSelector("article, h1, main");
-
-    public UserStory11(WebDriver driver) {
-        super(driver);
+    @Step("Abrir ranking da plataforma")
+    public void abrirRanking() {
+        open("https://papergames.io/en/battleship/ranking");
+        webdriver().shouldHave(urlContaining("/ranking"), Duration.ofSeconds(10));
+        $("app-root").shouldBe(visible);
     }
 
-    public void abrirPaginaRanka() {
-        clickWhenPresent(rankaLink);
-        wait.until(ExpectedConditions.urlContains("/blog/ranka"));
-        wait.until(ExpectedConditions.visibilityOfElementLocated(articleContent));
-    }
-
-    public boolean paginaRankaAberta() {
-        return driver.getCurrentUrl().contains("/blog/ranka");
+    public boolean estaNoRanking() {
+        return url().contains("/ranking");
     }
 }

@@ -1,23 +1,18 @@
 package iscteiul.ista.blackbattleship.pages;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.ui.ExpectedConditions;
+import io.qameta.allure.Step;
+import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Selenide.*;
+import static com.codeborne.selenide.WebDriverRunner.url;
 
 public class UserStory3 extends BasePage {
-    private final By pageRoot = By.cssSelector("app-root");
-
-    public UserStory3(WebDriver driver) {
-        super(driver);
-    }
-
+    @Step("Aceder à página de classificações do Battleship")
     public void abrirClassificacoes() {
-        driver.get("https://papergames.io/en/battleship/ranking");
-        wait.until(ExpectedConditions.urlContains("/ranking"));
-        wait.until(ExpectedConditions.visibilityOfElementLocated(pageRoot));
+        open("https://papergames.io/en/battleship/ranking");
+        $("app-root").shouldBe(visible);
     }
 
     public boolean estaNasClassificacoes() {
-        return driver.getCurrentUrl().contains("/ranking");
+        return url().contains("/ranking");
     }
 }

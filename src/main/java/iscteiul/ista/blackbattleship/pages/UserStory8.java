@@ -1,25 +1,17 @@
 package iscteiul.ista.blackbattleship.pages;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.ui.ExpectedConditions;
+import io.qameta.allure.Step;
+import static com.codeborne.selenide.Selenide.$;
+import static com.codeborne.selenide.WebDriverRunner.url;
 
 public class UserStory8 extends BasePage {
-    private final By chessNav = By.cssSelector("a[href='/en/chess']");
-    private final By battleshipNav = By.cssSelector("a[href='/en/battleship']");
-
-    public UserStory8(WebDriver driver) {
-        super(driver);
-    }
-
+    @Step("Alternar entre jogos no menu lateral")
     public void navegarEntreJogos() {
-        clickWhenPresent(chessNav);
-        wait.until(ExpectedConditions.urlContains("/chess"));
-        clickWhenPresent(battleshipNav);
-        wait.until(ExpectedConditions.urlContains("/battleship"));
+        jsClick($("a[href='/en/chess']"));
+        jsClick($("a[href='/en/battleship']"));
     }
 
     public boolean noBattleship() {
-        return driver.getCurrentUrl().contains("/battleship");
+        return url().contains("/battleship");
     }
 }

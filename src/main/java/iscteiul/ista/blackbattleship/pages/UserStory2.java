@@ -1,23 +1,18 @@
 package iscteiul.ista.blackbattleship.pages;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.ui.ExpectedConditions;
+import io.qameta.allure.Step;
+import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Selenide.*;
+import static com.codeborne.selenide.WebDriverRunner.url;
 
 public class UserStory2 extends BasePage {
-    private final By playFriendBtn = By.xpath("//button[contains(.,'Play with a friend') or contains(.,'friend')]");
-    private final By modalOrOverlay = By.cssSelector(".cdk-overlay-pane, app-game-landing, app-root");
-
-    public UserStory2(WebDriver driver) {
-        super(driver);
-    }
-
+    @Step("Criar sala para jogar com um amigo")
     public void criarSalaAmigo() {
-        clickWhenPresent(playFriendBtn);
-        wait.until(ExpectedConditions.visibilityOfElementLocated(modalOrOverlay));
+        jsClick($x("//button[contains(.,'Play with a friend') or contains(.,'friend')]"));
+        $(".cdk-overlay-pane, app-game-landing, app-root").shouldBe(visible);
     }
 
     public boolean salaCriada() {
-        return driver.getCurrentUrl().contains("papergames.io");
+        return url().contains("papergames.io");
     }
 }

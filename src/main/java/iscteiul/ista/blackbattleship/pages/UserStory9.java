@@ -1,24 +1,21 @@
 package iscteiul.ista.blackbattleship.pages;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.ui.ExpectedConditions;
+import io.qameta.allure.Step;
+import java.time.Duration;
+import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Selenide.*;
+import static com.codeborne.selenide.WebDriverConditions.urlContaining;
+import static com.codeborne.selenide.WebDriverRunner.url;
 
 public class UserStory9 extends BasePage {
-    private final By shopLink = By.cssSelector("a[href='/en/shop']");
-    private final By shopContainer = By.cssSelector("app-shop, main, .container");
-
-    public UserStory9(WebDriver driver) {
-        super(driver);
-    }
-
+    @Step("Aceder à loja da plataforma")
     public void abrirLoja() {
-        clickWhenPresent(shopLink);
-        wait.until(ExpectedConditions.urlContains("/shop"));
-        wait.until(ExpectedConditions.visibilityOfElementLocated(shopContainer));
+        jsClick($("a[href*='/shop']"));
+        webdriver().shouldHave(urlContaining("/shop"), Duration.ofSeconds(10));
+        $("app-root").shouldBe(visible);
     }
 
     public boolean estaNaLoja() {
-        return driver.getCurrentUrl().contains("/shop");
+        return url().contains("/shop");
     }
 }

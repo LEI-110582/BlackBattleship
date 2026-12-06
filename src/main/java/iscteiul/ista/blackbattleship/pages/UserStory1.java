@@ -1,23 +1,18 @@
 package iscteiul.ista.blackbattleship.pages;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.ui.ExpectedConditions;
+import io.qameta.allure.Step;
+import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Selenide.*;
+import static com.codeborne.selenide.WebDriverRunner.url;
 
 public class UserStory1 extends BasePage {
-    private final By playVsRobotBtn = By.xpath("//button[contains(.,'Play vs robot') or contains(.,'robot')]");
-    private final By gameArea = By.cssSelector("app-game-landing, .cdk-overlay-pane, app-root");
-
-    public UserStory1(WebDriver driver) {
-        super(driver);
-    }
-
+    @Step("Iniciar partida contra o robô")
     public void iniciarContraBot() {
-        clickWhenPresent(playVsRobotBtn);
-        wait.until(ExpectedConditions.visibilityOfElementLocated(gameArea));
+        jsClick($x("//button[contains(.,'Play vs robot') or contains(.,'robot')]"));
+        $("app-game-landing, .cdk-overlay-pane, app-root").shouldBe(visible);
     }
 
     public boolean jogoIniciado() {
-        return driver.getCurrentUrl().contains("papergames.io");
+        return url().contains("papergames.io");
     }
 }

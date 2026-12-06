@@ -1,24 +1,18 @@
 package iscteiul.ista.blackbattleship.pages;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.ui.ExpectedConditions;
+import io.qameta.allure.Step;
+import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Selenide.$;
+import static com.codeborne.selenide.WebDriverRunner.url;
 
 public class UserStory12 extends BasePage {
-    private final By changelogLink = By.cssSelector("a[href='/en/changelog']");
-    private final By changelogBody = By.cssSelector("main, .container, app-root");
-
-    public UserStory12(WebDriver driver) {
-        super(driver);
-    }
-
+    @Step("Abrir página de changelog e atualizações")
     public void abrirChangelog() {
-        clickWhenPresent(changelogLink);
-        wait.until(ExpectedConditions.urlContains("/changelog"));
-        wait.until(ExpectedConditions.visibilityOfElementLocated(changelogBody));
+        jsClick($("a[href*='changelog']"));
+        $("app-root").shouldBe(visible);
     }
 
-    public boolean changelogAberto() {
-        return driver.getCurrentUrl().contains("/changelog");
+    public boolean estaNoChangelog() {
+        return url().contains("changelog");
     }
 }

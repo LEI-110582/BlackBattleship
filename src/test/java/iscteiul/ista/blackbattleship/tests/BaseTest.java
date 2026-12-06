@@ -1,33 +1,37 @@
 package iscteiul.ista.blackbattleship.tests;
 
+import com.codeborne.selenide.Configuration;
+import com.codeborne.selenide.logevents.SelenideLogger;
+import io.qameta.allure.selenide.AllureSelenide;
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 
-import java.io.File;
-import java.time.Duration;
+import static com.codeborne.selenide.Selenide.closeWebDriver;
 
 public abstract class BaseTest {
-    protected WebDriver driver;
+
+    @BeforeAll
+    public static void globalSetup() {
+        ChromeOptions options = new ChromeOptions();
+        options.addArguments("--headless=new", "--no-sandbox", "--disable-dev-shm-usage", "--window-size=1920,1080");
+        Configuration.browser = "chrome";
+        Configuration.browserCapabilities = options;
+        Configuration.timeout = 10000;
+        Configuration.pageLoadStrategy = "eager";
+    }
 
     @BeforeEach
-    public void setUpDriver() {
-        ChromeOptions options = new ChromeOptions();
-        options.addArguments("--no-sandbox", "--disable-dev-shm-usage", "--remote-allow-origins=*");
-        if (new File("/usr/bin/google-chrome").exists()) {
-            options.setBinary("/usr/bin/google-chrome");
-        }
-        driver = new ChromeDriver(options);
-        driver.manage().window().maximize();
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
+    public void setUpListener() {
+        SelenideLogger.addListener("AllureSelenide", new AllureSelenide()
+                .screenshots(true)
+                .savePageSource(false));
     }
 
     @AfterEach
-    public void tearDownDriver() {
-        if (driver != null) {
-            driver.quit();
-        }
+    public void tearDown() {
+        SelenideLogger.removeListener("AllureSelenide");
+        closeWebDriver();
     }
 }

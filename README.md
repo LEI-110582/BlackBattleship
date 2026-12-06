@@ -20,4 +20,4 @@
 9. **US09 — Envio de Mensagens / Reações no Chat da Partida:** Como jogador, quero enviar emojis ou mensagens rápidas no chat lateral durante o jogo, para interagir com o adversário.
 10. **US10 — Consulta de Leaderboard e Estatísticas:** Como jogador competitivo, quero visualizar a tabela de classificação (leaderboard) e os perfis dos melhores jogadores, para acompanhar o ranking global.
 11. **US11 — Alternância de Tema Visual (Claro/Escuro) e Áudio:** Como utilizador, quero ativar/desativar os efeitos sonoros e alternar o tema visual da página, para personalizar a experiência de utilização.
-12. **US12 — Desforra (Rematch) ou Nova Partida Pós-Jogo:** Como jogador, quero pedir desforra ou iniciar uma nova partida assim que o jogo termina, para continuar a jogar sem regressar à página inicial.
+12. **US12 — Desforra (Rematch) ou Nova Partida Pós-Jogo:** Como jogador, quero pedir desforra ou iniciar uma nova partida assim que o jogo termina, para continuar a jogar sem regressar à página inicial.O relatório HTML gerado encontra-se disponível em `reports/allure-report/index.html`.

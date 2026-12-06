@@ -1,23 +1,18 @@
 package iscteiul.ista.blackbattleship.pages;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.ui.ExpectedConditions;
+import io.qameta.allure.Step;
+import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Selenide.*;
+import static com.codeborne.selenide.WebDriverRunner.url;
 
 public class UserStory5 extends BasePage {
-    private final By playOnlineBtn = By.xpath("//button[contains(.,'Play online') or contains(.,'online')]");
-    private final By matchArea = By.cssSelector("app-game-landing, .cdk-overlay-pane, app-root");
-
-    public UserStory5(WebDriver driver) {
-        super(driver);
-    }
-
+    @Step("Iniciar emparelhamento online")
     public void clicarPlayOnline() {
-        clickWhenPresent(playOnlineBtn);
-        wait.until(ExpectedConditions.visibilityOfElementLocated(matchArea));
+        jsClick($x("//button[contains(.,'Play online') or contains(.,'online')]"));
+        $("app-game-landing, .cdk-overlay-pane, app-root").shouldBe(visible);
     }
 
     public boolean emparelhamentoIniciado() {
-        return driver.getCurrentUrl().contains("papergames.io");
+        return url().contains("papergames.io");
     }
 }
