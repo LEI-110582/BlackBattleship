@@ -5,20 +5,20 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
 public class UserStory10 extends BasePage {
-    private final By rulesLink = By.cssSelector("a[href='/en/battleship/rules'], a[href*='battleship/rules']");
+    private final By connect4Link = By.cssSelector("a[href='/en/connect4']");
     private final By pageRoot = By.cssSelector("app-root");
 
     public UserStory10(WebDriver driver) {
         super(driver);
     }
 
-    public void abrirRegrasBattleship() {
-        clickWhenPresent(rulesLink);
-        wait.until(ExpectedConditions.urlContains("rules"));
+    public void abrirConnect4() {
+        clickWhenPresent(connect4Link);
+        wait.until(ExpectedConditions.urlContains("/connect4"));
         wait.until(ExpectedConditions.visibilityOfElementLocated(pageRoot));
     }
 
-    public boolean estaNasRegras() {
-        return driver.getCurrentUrl().contains("rules");
+    public boolean estaNoConnect4() {
+        return driver.getCurrentUrl().contains("/connect4");
     }
 }
