@@ -1,6 +1,7 @@
 package iscteiul.ista.blackbattleship.pages;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -16,6 +17,7 @@ public class UserStory1 {
     private final WebDriver driver;
     private final WebDriverWait wait;
 
+    private final By consentButton = By.cssSelector("button.fc-cta-consent, button[aria-label='Consent']");
     private final By playVsRobotBtn = By.xpath("//button[contains(.,'Play vs robot') or contains(.,'robot')]");
     private final By nicknameInputs = By.cssSelector("input[type='text'], input[placeholder]");
 
@@ -25,10 +27,16 @@ public class UserStory1 {
     }
 
     /**
-     * Navega para a pagina do jogo Battleship.
+     * Navega para a pagina do jogo Battleship e fecha o aviso de privacidade se existir.
      */
     public void abrirPagina() {
         driver.get("https://papergames.io/en/battleship");
+        try {
+            WebElement consent = new WebDriverWait(driver, Duration.ofSeconds(4))
+                    .until(ExpectedConditions.elementToBeClickable(consentButton));
+            consent.click();
+        } catch (Exception ignored) {
+        }
     }
 
     /**
@@ -36,7 +44,7 @@ public class UserStory1 {
      */
     public void abrirDialogoJogador() {
         WebElement btn = wait.until(ExpectedConditions.elementToBeClickable(playVsRobotBtn));
-        btn.click();
+        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", btn);
     }
 
     /**
