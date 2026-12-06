@@ -5,7 +5,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
 public class UserStory3 extends BasePage {
-    private final By leaderboardLink = By.cssSelector("a[href*='leaderboard']");
+    private final By rankingsLink = By.cssSelector("a[href*='rankings']");
     private final By pageRoot = By.cssSelector("app-root");
 
     public UserStory3(WebDriver driver) {
@@ -13,12 +13,12 @@ public class UserStory3 extends BasePage {
     }
 
     public void abrirClassificacoes() {
-        clickWhenPresent(leaderboardLink);
-        wait.until(ExpectedConditions.urlContains("leaderboard"));
+        clickWhenPresent(rankingsLink);
+        wait.until(ExpectedConditions.urlContains("rankings"));
         wait.until(ExpectedConditions.visibilityOfElementLocated(pageRoot));
     }
 
     public boolean estaNasClassificacoes() {
-        return driver.getCurrentUrl().contains("leaderboard");
+        return driver.getCurrentUrl().contains("rankings");
     }
 }
